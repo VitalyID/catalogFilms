@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Subject } from 'rxjs';
 import { DialogConf } from '../../../types/interfaces/dialogConf';
@@ -11,9 +11,10 @@ import { GetData } from '../get-data/get-data';
 })
 export class DialogService {
   readonly #dataService = inject(GetData);
-  dialogState = new Subject<DialogConf>();
+  dialogState = new Subject<DialogConf | null>();
 
   listFilms = toSignal<FilmConf[]>(this.#dataService.getCatalog());
+  detail = signal<DialogConf | null>(null);
 
   openDialog(id: string) {
     const film: FilmConf | undefined = this.findInfo(id);
@@ -21,7 +22,11 @@ export class DialogService {
   }
 
   closeDialog() {
-    // this.dialogState.next(false);
+    this.detail.update((oldValue) => {
+      if (oldValue === null) return null;
+      return { ...oldValue, isOpen: false };
+    });
+    this.dialogState.next(this.detail());
   }
 
   findInfo(id: string): FilmConf | undefined {
@@ -31,7 +36,7 @@ export class DialogService {
   updateDialog(film: FilmConf | undefined) {
     if (!film) return;
 
-    this.dialogState.next({
+    this.detail.set({
       component: CardDetailComponent,
       props: {
         id: film.id,
@@ -44,5 +49,7 @@ export class DialogService {
       },
       isOpen: true,
     });
+
+    this.dialogState.next(this.detail());
   }
 }
