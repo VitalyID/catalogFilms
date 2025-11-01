@@ -21,22 +21,20 @@
   transform: scale(0);
 
   &__popup {
-    @include flex();
-    width: 30%;
+    width: 50%;
     border-radius: rem(30);
     overflow: hidden;
     background-color: rgb(215, 218, 228);
     padding: $spacing-xl;
-    pointer-events: auto;
+    // pointer-events: auto;
 
-    @media(max-width: 1200px) {
+    @media (max-width: 1200px) {
       width: 60%;
     }
 
-        @media(max-width: 576px) {
+    @media (max-width: 576px) {
       width: 85%;
     }
-
   }
 
   &__container {
@@ -48,6 +46,7 @@
   }
 
   &.open {
+    pointer-events: none;
     transition: all 1s;
     transform-origin: center;
     transform: scale(1);

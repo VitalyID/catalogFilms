@@ -14,11 +14,11 @@
   flex-shrink: 1;
 
   & img {
-    width: 100%; // Занимает всю ширину карточки
-    height: rem(300); // Фиксированная высота
-    object-fit: cover; // Сохраняет пропорции, обрезая лишнее
-    object-position: center; // Центрирует изображение
-    display: block; // Убирает лишние отступы
+    width: 100%;
+    height: rem(300);
+    object-fit: cover;
+    object-position: center;
+    display: block;
   }
 
   &__empty {

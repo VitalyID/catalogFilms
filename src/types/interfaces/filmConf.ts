@@ -3,4 +3,7 @@ export interface FilmConf {
   title: string;
   date: string;
   img?: string;
+  ratio: number;
+  info: string;
+  genre: string[];
 }

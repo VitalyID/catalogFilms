@@ -13,7 +13,7 @@
           [title]="film.title"
           [release]="film.date"
           [id]="film.id"
-          (click)="openDialog()"
+          (click)="openDialog(film.id)"
         ></app-card>
       }
     </div>

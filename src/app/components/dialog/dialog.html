@@ -1,7 +1,13 @@
-<div class="dialog" [class.open]="dialog()">
+<div class="dialog" [ngClass]="{ open: dynamicComponent()?.isOpen }">
   <div class="dialog__popup">
-    <div class="dialog__container"></div>
-    <div class="bialog__btn">
+    <div class="dialog__container">
+      @if (dynamicComponent()) {
+        <ng-container
+          *ngComponentOutlet="dynamicComponent()!.component; inputs: dynamicComponent()!.props"
+        ></ng-container>
+      }
+    </div>
+    <div class="dialog__btn">
       <button (click)="closeDialog()">Закрыть</button>
     </div>
   </div>

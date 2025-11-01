@@ -1,0 +1,29 @@
+@import '../../../../../styles/mixins';
+@import '../../../../../styles/functions';
+@import '../../../../../styles/variables';
+
+.cardDetail {
+  width: 100%;
+  padding: $spacing-xl;
+
+  &__body {
+    @include flex($gap: rem(30), $align: start);
+
+    & img {
+      width: 40%;
+    }
+  }
+
+  &__info {
+    width: 60%;
+  }
+
+  & b,
+  & h2 {
+    margin-bottom: $spacing-xl;
+  }
+
+  & span {
+    display: block;
+  }
+}
