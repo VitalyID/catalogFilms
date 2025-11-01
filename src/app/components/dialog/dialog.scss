@@ -11,14 +11,13 @@
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 1000;
+  z-index: 0;
+  visibility: hidden;
 
   pointer-events: none;
   overflow: hidden;
 
-  transition: all 1s;
-  transform-origin: center;
-  transform: scale(0);
+  transition-delay: 0.5s;
 
   &__popup {
     width: 50%;
@@ -26,7 +25,10 @@
     overflow: hidden;
     background-color: rgb(215, 218, 228);
     padding: $spacing-xl;
-    // pointer-events: auto;
+
+    transition: all 0.5s;
+    transform-origin: center;
+    transform: scale(0);
 
     @media (max-width: 1200px) {
       width: 60%;
@@ -47,6 +49,12 @@
 
   &.open {
     pointer-events: auto;
+    z-index: 1000;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  &.open > .dialog__popup {
     transition: all 1s;
     transform-origin: center;
     transform: scale(1);
