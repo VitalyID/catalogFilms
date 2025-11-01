@@ -3,12 +3,18 @@
     <img [src]="img()" alt="#" />
     <div class="cardDetail__info">
       <h2>{{ title() }}</h2>
-      <b>{{ date() | date: 'yyyy'}}</b>
-      <span>{{ genre() }}</span>
+      <b>{{ date() | date: 'yyyy' }}</b>
+
+      <div class="cardDetail__genre">
+        @for (span of genre(); track $index) {
+          <span>{{ span }}</span>
+        }
+      </div>
+
       <p>{{ info() }}</p>
     </div>
   </div>
-  <!-- <div class="cardDetail__ratio">
-    <span>r{{ ratio() }}</span>
-  </div> -->
+  <div class="cardDetail__ratio">
+    <span>{{ ratio() }}</span>
+  </div>
 </div>

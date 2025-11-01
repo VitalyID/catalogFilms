@@ -23,7 +23,14 @@
     margin-bottom: $spacing-xl;
   }
 
+  &__genre {
+    @include flex($gap: rem(20), $justify: start);
+  }
+
   & span {
-    display: block;
+    display: inline-block;
+    padding: $spacing-md;
+    background-color: rgb(199, 199, 199);
+    border-radius: 5px;
   }
 }
