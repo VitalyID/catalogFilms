@@ -1,10 +1,19 @@
 <div class="catalog">
-  <div class="catalog__title">
-    <h1>КАТАЛОГ ФИЛЬМОВ</h1>
-    <input type="text" name="" id="" />
-  </div>
+  <div class="catalog__wrap">
+    <div class="catalog__title">
+      <h1>КАТАЛОГ ФИЛЬМОВ</h1>
+      <input type="text" name="" id="" />
+    </div>
 
-  <div class="catalog__body">
-    
+    <div class="catalog__body">
+      @for (film of listFilms; track film.id) {
+        <app-card
+          [img]="film.img"
+          [title]="film.title"
+          [release]="film.date"
+          [id]="film.id"
+        ></app-card>
+      }
+    </div>
   </div>
 </div>

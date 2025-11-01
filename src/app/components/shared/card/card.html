@@ -1,0 +1,15 @@
+<div class="card">
+  @if (img()) {
+    <img [src]="img()" alt="#" />
+  } @else {
+    <div class="card__empty"></div>
+  }
+
+  <div class="card__title">
+    <h2>{{ title() }}</h2>
+  </div>
+
+  <div class="card__releaseDate">
+    <span>{{release() | date:'yyyy'}}</span>
+  </div>
+</div>

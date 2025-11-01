@@ -1,9 +1,33 @@
 @import '../../../styles/mixins';
 @import '../../../styles/variables';
 
-.catalog{
-  &__title {
-    @include flex($justify:space-between);
-    margin-bottom: $spacing-xl;
+.catalog {
+  width: 100%;
+  @include flex($direction: column);
+
+
+  &__wrap{
+      width: 70%;
   }
+
+  &__body {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: rem(40);
+  }
+
+
+  &__title {
+    @include flex($justify: space-between);
+    margin: 0 auto;
+    margin-bottom: $spacing-xl;
+  padding: $spacing-lg;
+
+
+    background-color: rgb(168, 199, 226);
+  }
+
+
+
+
 }
