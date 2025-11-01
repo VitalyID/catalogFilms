@@ -1,0 +1,3 @@
+@function rem($variable) {
+  @return #{$variable / $base-font-size}rem;
+}

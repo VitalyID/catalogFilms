@@ -7,6 +7,11 @@
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
+          "flat": false,
+          "skipTests": false,
+          "inlineStyle": false,
+          "inlineTemplate": false,
+          "styleExtension": "component.scss",
           "style": "scss"
         }
       },
@@ -30,7 +35,7 @@
               }
             ],
             "styles": [
-              "src/styles.scss"
+              "src/styles/styles.scss"
             ]
           },
           "configurations": {
@@ -89,6 +94,15 @@
             ],
             "styles": [
               "src/styles.scss"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.component.html"
             ]
           }
         }

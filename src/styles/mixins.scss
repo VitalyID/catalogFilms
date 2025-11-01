@@ -1,0 +1,12 @@
+@mixin flex(
+  $justify: center,
+  $align: center,
+  $gap: 0,
+  $direction: row
+) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  flex-direction: $direction;
+  gap: $gap;
+}

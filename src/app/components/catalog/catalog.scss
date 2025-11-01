@@ -1,0 +1,9 @@
+@import '../../../styles/mixins';
+@import '../../../styles/variables';
+
+.catalog{
+  &__title {
+    @include flex($justify:space-between);
+    margin-bottom: $spacing-xl;
+  }
+}
