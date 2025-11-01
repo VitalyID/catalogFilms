@@ -46,7 +46,7 @@
   }
 
   &.open {
-    pointer-events: none;
+    pointer-events: auto;
     transition: all 1s;
     transform-origin: center;
     transform: scale(1);

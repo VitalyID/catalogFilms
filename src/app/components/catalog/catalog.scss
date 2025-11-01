@@ -5,6 +5,7 @@
   width: 100%;
   @include flex($direction: column);
   position: relative;
+  z-index: 1;
 
   &__wrap {
     width: 80%;
