@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { GetData } from '../../services/get-data';
+import { DialogService } from '../../services/dialog-service/dialog-service';
+import { GetData } from '../../services/get-data/get-data';
 
 @Component({
   selector: 'app-catalog',
@@ -73,6 +74,11 @@ export class CatalogComponent {
   // ];
 
   readonly #server = inject(GetData);
+  readonly #dialog = inject(DialogService);
 
   listFilms = toSignal(this.#server.getCatalog());
+
+  openDialog() {
+    this.#dialog.openDialog();
+  }
 }

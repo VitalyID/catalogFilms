@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { FilmConf } from '../../types/interfaces/filmConf';
+import { FilmConf } from '../../../types/interfaces/filmConf';
 
 @Injectable({
   providedIn: 'root',

@@ -1,4 +1,5 @@
 <div class="catalog">
+  <app-dialog></app-dialog>
   <div class="catalog__wrap">
     <div class="catalog__title">
       <h1>КАТАЛОГ ФИЛЬМОВ</h1>
@@ -12,6 +13,7 @@
           [title]="film.title"
           [release]="film.date"
           [id]="film.id"
+          (click)="openDialog()"
         ></app-card>
       }
     </div>

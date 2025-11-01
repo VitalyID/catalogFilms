@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { GetData } from './get-data';
+import { GetData } from './get-data/get-data';
 
 describe('GetData', () => {
   let service: GetData;
