@@ -1,23 +1,29 @@
 @import '../../../../styles/mixins';
 @import '../../../../styles/variables';
-@import '../../../../styles/functions' ;
+@import '../../../../styles/functions';
 
 .card {
-  width: rem(500);
+  max-width: 100%;
+  // min-width: rem(300);
+
+  height: 100%;
   padding: $spacing-lg;
   border-radius: rem(20);
   overflow: hidden;
   background-color: rgb(220, 227, 233);
+  flex-shrink: 1;
+
 
 
   &__empty {
+    width: 100%;
 
-    height: rem(300);
+    aspect-ratio: 5/3;
     background-color: rgb(191, 194, 194);
   }
 
   &__title,
-  &__releaseDate{
-    @include flex()
+  &__releaseDate {
+    @include flex();
   }
 }
