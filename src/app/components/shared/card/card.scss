@@ -13,7 +13,13 @@
   background-color: rgb(220, 227, 233);
   flex-shrink: 1;
 
-
+  & img {
+    width: 100%; // Занимает всю ширину карточки
+    height: rem(300); // Фиксированная высота
+    object-fit: cover; // Сохраняет пропорции, обрезая лишнее
+    object-position: center; // Центрирует изображение
+    display: block; // Убирает лишние отступы
+  }
 
   &__empty {
     width: 100%;

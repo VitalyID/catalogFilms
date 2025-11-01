@@ -6,7 +6,7 @@
     </div>
 
     <div class="catalog__body">
-      @for (film of listFilms; track film.id) {
+      @for (film of listFilms(); track film.id) {
         <app-card
           [img]="film.img"
           [title]="film.title"
@@ -17,3 +17,5 @@
     </div>
   </div>
 </div>
+
+
