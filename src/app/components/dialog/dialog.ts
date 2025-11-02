@@ -21,7 +21,4 @@ export class DialogComponent {
     this.#dialog.closeDialog();
   }
 
-  activeIcon() {
-    this.closeActive = true;
-  }
 }

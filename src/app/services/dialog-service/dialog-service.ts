@@ -32,6 +32,8 @@ export class DialogService {
   }
 
   closeDialog() {
+    console.log('stop');
+
     this.detail.update((oldValue) => {
       if (oldValue === null) return null;
       return { ...oldValue, isOpen: false };

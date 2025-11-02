@@ -1,6 +1,6 @@
 <div class="dialog" [ngClass]="{ open: dynamicComponent()?.isOpen }">
   <div class="dialog__popup">
-    <button (click)="activeIcon()">
+    <button (click)="closeDialog()">
       <img [src]="closeIcon" alt="close_icon"   />
     </button>
     <div class="dialog__container">
