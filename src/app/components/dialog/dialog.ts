@@ -20,5 +20,4 @@ export class DialogComponent {
   closeDialog() {
     this.#dialog.closeDialog();
   }
-
 }

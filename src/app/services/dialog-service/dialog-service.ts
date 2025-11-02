@@ -70,7 +70,9 @@ export class DialogService {
   }
 
   searchFilm(title: string) {
-    this.foundFilm.set(this.listFilms()?.filter((film) => film.title === title) ?? []);
+    this.foundFilm.set(
+      this.listFilms()?.filter((film) => film.title.toLowerCase() === title.toLowerCase()) ?? [],
+    );
   }
 
   loadFilms(): Signal<FilmConf[] | undefined> {
