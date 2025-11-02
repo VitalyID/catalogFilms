@@ -1,6 +1,6 @@
-@import '../../../../../styles/mixins';
-@import '../../../../../styles/functions';
-@import '../../../../../styles/variables';
+@import '../../../../styles/mixins';
+@import '../../../../styles/functions';
+@import '../../../../styles/variables';
 
 .cardDetail {
   width: 100%;
@@ -11,6 +11,14 @@
 
     & img {
       width: 40%;
+    }
+
+    @media (max-width: 768px) {
+      display: block;
+
+      & img {
+        width: 100%;
+      }
     }
   }
 
@@ -32,5 +40,16 @@
     padding: $spacing-md;
     background-color: rgb(199, 199, 199);
     border-radius: 5px;
+  }
+
+  @media (max-width: 768px) {
+    & h2,
+    & b {
+      margin-bottom: $spacing-sm;
+    }
+
+    &__info {
+      width: 100%;
+    }
   }
 }

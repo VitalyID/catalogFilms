@@ -3,7 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Subject } from 'rxjs';
 import { DialogConf } from '../../../types/interfaces/dialogConf';
 import { FilmConf } from '../../../types/interfaces/filmConf';
-import { CardDetailComponent } from '../../components/shared/card-detail/card-detail/card-detail';
+import { CardDetailComponent } from '../../components/shared/card-detail/card-detail';
 import { GetData } from '../get-data/get-data';
 
 @Injectable({
