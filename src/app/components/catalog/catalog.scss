@@ -43,13 +43,8 @@
     }
   }
 
-  &__search {
-    position: relative;
-  }
-
   & input {
     padding: $spacing-sm;
-    padding-right: $spacing-xxl;
     border-radius: $border-radius-md;
   }
 

@@ -6,10 +6,7 @@
       <h1>КАТАЛОГ ФИЛЬМОВ</h1>
 
       <div class="catalog__search">
-        <input type="text" name="" id="" (change)="userInput($event)" />
-        <button (click)="searchFilm()">
-          <img [src]="search" alt="search" />
-        </button>
+        <input type="text" name="" id="" (input)="userInput($event)" [value]="searchValue()" />
       </div>
     </div>
 

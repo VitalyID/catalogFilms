@@ -41,6 +41,8 @@
   }
 
   & .dialog__popup > button {
+    display: flex;
+    @include flex();
     position: absolute;
     top: $spacing-xl;
     right: $spacing-xl;
@@ -52,6 +54,16 @@
     border-radius: 50%;
     overflow: hidden;
     padding: 0;
+
+    transform: rotate(-45deg);
+    transform-origin: center;
+    transition: transform 0.5s;
+  }
+
+  & .dialog__popup > button:hover {
+    transform: rotate(45deg);
+    transform-origin: center;
+    transition: transform 0.5s;
   }
 
   &__container {
@@ -78,11 +90,5 @@
   & button {
     cursor: pointer;
     border-radius: rem(5);
-  }
-
-  & .isActiveIconClose {
-    transform: rotate(90deg);
-    transform-origin: center;
-    transition: transform 0.5s;
   }
 }

@@ -19,15 +19,9 @@ export class DialogComponent {
 
   closeDialog() {
     this.#dialog.closeDialog();
-    if (this.timerId !== null) {
-      clearTimeout(this.timerId);
-    }
   }
 
   activeIcon() {
     this.closeActive = true;
-    this.timerId = setTimeout(() => {
-      this.closeDialog();
-    }, 500);
   }
 }

@@ -1,4 +1,4 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, Signal, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Subject } from 'rxjs';
 import { DialogConf } from '../../../types/interfaces/dialogConf';
@@ -13,12 +13,13 @@ export class DialogService {
   readonly #dataService = inject(GetData);
   dialogState = new Subject<DialogConf | null>();
 
-  listFilms = toSignal<FilmConf[]>(this.#dataService.getCatalog());
+  listFilms = this.loadFilms();
   detail = signal<DialogConf | null>(null);
   foundFilm = signal<FilmConf[]>([]);
+  rebootSearch = signal<boolean>(false);
 
   filteredFilm = computed(() => {
-    if (this.foundFilm().length !== 0) {
+    if (this.foundFilm().length > 0) {
       return this.foundFilm();
     } else {
       return this.listFilms();
@@ -27,7 +28,7 @@ export class DialogService {
 
   openDialog(id: string) {
     const film: FilmConf | undefined = this.findInfo(id);
-    this.updateDialog(film);
+    this.createDialogComponent(film);
   }
 
   closeDialog() {
@@ -36,13 +37,16 @@ export class DialogService {
       return { ...oldValue, isOpen: false };
     });
     this.dialogState.next(this.detail());
+
+    this.foundFilm.set([]);
+    this.rebootSearch.set(false);
   }
 
   findInfo(id: string): FilmConf | undefined {
     return this.listFilms()?.find((film) => film.id === id);
   }
 
-  updateDialog(film: FilmConf | undefined) {
+  createDialogComponent(film: FilmConf | undefined) {
     if (!film) return;
 
     this.detail.set({
@@ -60,9 +64,14 @@ export class DialogService {
     });
 
     this.dialogState.next(this.detail());
+    this.rebootSearch.set(true);
   }
 
   searchFilm(title: string) {
     this.foundFilm.set(this.listFilms()?.filter((film) => film.title === title) ?? []);
+  }
+
+  loadFilms(): Signal<FilmConf[] | undefined> {
+    return toSignal<FilmConf[]>(this.#dataService.getCatalog());
   }
 }

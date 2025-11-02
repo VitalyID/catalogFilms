@@ -1,4 +1,12 @@
-import { Component, inject } from '@angular/core';
+import {
+  Component,
+  effect,
+  inject,
+  Injector,
+  OnInit,
+  runInInjectionContext,
+  signal,
+} from '@angular/core';
 import { DialogService } from '../../services/dialog-service/dialog-service';
 
 @Component({
@@ -7,23 +15,34 @@ import { DialogService } from '../../services/dialog-service/dialog-service';
   templateUrl: './catalog.html',
   styleUrl: './catalog.scss',
 })
-export class CatalogComponent {
+export class CatalogComponent implements OnInit {
   readonly #dialog = inject(DialogService);
+  readonly #injector = inject(Injector);
 
   listFilms = this.#dialog.filteredFilm;
   idFilm: string = '';
   search: string = '/assets/image/search.svg';
   userSearch: string = '';
+  searchValue = signal<string>('');
+
+  ngOnInit(): void {
+    runInInjectionContext(this.#injector, () => {
+      effect(() => {
+        if (this.#dialog.rebootSearch()) {
+          this.searchValue.set('');
+          this.#dialog.searchFilm('');
+        }
+      });
+    });
+  }
 
   openDialog(id: string): void {
     this.#dialog.openDialog(id);
   }
 
-  searchFilm() {
-    this.#dialog.searchFilm(this.userSearch);
-  }
-
   userInput(data: Event) {
     this.userSearch = (data.target as HTMLInputElement).value;
+    this.#dialog.searchFilm(this.userSearch);
+    this.searchValue.set(this.userSearch);
   }
 }

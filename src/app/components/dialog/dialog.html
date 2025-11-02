@@ -1,7 +1,7 @@
 <div class="dialog" [ngClass]="{ open: dynamicComponent()?.isOpen }">
   <div class="dialog__popup">
     <button (click)="activeIcon()">
-      <img [src]="closeIcon" alt="close_icon" [class.isActiveIconClose]="closeActive"  />
+      <img [src]="closeIcon" alt="close_icon"   />
     </button>
     <div class="dialog__container">
       @if (dynamicComponent()) {
