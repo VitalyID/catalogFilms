@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Subject } from 'rxjs';
 import { DialogConf } from '../../../types/interfaces/dialogConf';
@@ -15,6 +15,15 @@ export class DialogService {
 
   listFilms = toSignal<FilmConf[]>(this.#dataService.getCatalog());
   detail = signal<DialogConf | null>(null);
+  foundFilm = signal<FilmConf[]>([]);
+
+  filteredFilm = computed(() => {
+    if (this.foundFilm().length !== 0) {
+      return this.foundFilm();
+    } else {
+      return this.listFilms();
+    }
+  });
 
   openDialog(id: string) {
     const film: FilmConf | undefined = this.findInfo(id);
@@ -51,5 +60,9 @@ export class DialogService {
     });
 
     this.dialogState.next(this.detail());
+  }
+
+  searchFilm(title: string) {
+    this.foundFilm.set(this.listFilms()?.filter((film) => film.title === title) ?? []);
   }
 }

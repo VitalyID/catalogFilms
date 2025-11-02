@@ -4,7 +4,13 @@
   <div class="catalog__wrap">
     <div class="catalog__title">
       <h1>КАТАЛОГ ФИЛЬМОВ</h1>
-      <input type="text" name="" id="" />
+
+      <div class="catalog__search">
+        <input type="text" name="" id="" (change)="userInput($event)" />
+        <button (click)="searchFilm()">
+          <img [src]="search" alt="search" />
+        </button>
+      </div>
     </div>
 
     <div class="catalog__body">
