@@ -6,7 +6,7 @@ import { AppComponent } from './app';
 import { CatalogModule } from './components/catalog/catalog.module';
 
 @NgModule({
-  imports: [CatalogModule, RouterOutlet, CatalogModule, BrowserModule],
+  imports: [CatalogModule, RouterOutlet, CatalogModule, BrowserModule, CatalogModule],
   exports: [AppComponent],
   declarations: [AppComponent],
   providers: [provideHttpClient()],

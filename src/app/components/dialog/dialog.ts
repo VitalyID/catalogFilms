@@ -13,8 +13,21 @@ export class DialogComponent {
   readonly #dialog = inject(DialogService);
 
   dynamicComponent = toSignal(this.#dialog.dialogState);
+  closeIcon: string = '/assets/image/plus-circle.svg';
+  closeActive: boolean = false;
+  timerId: number | null = null;
 
   closeDialog() {
     this.#dialog.closeDialog();
+    if (this.timerId !== null) {
+      clearTimeout(this.timerId);
+    }
+  }
+
+  activeIcon() {
+    this.closeActive = true;
+    this.timerId = setTimeout(() => {
+      this.closeDialog();
+    }, 500);
   }
 }

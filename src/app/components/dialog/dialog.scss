@@ -20,6 +20,7 @@
   transition-delay: 0.5s;
 
   &__popup {
+    position: relative;
     width: 50%;
     border-radius: rem(30);
     overflow: hidden;
@@ -37,6 +38,20 @@
     @media (max-width: 576px) {
       width: 85%;
     }
+  }
+
+  & .dialog__popup > button {
+    position: absolute;
+    top: $spacing-xl;
+    right: $spacing-xl;
+
+    cursor: pointer;
+
+    border: none;
+    background-color: transparent;
+    border-radius: 50%;
+    overflow: hidden;
+    padding: 0;
   }
 
   &__container {
@@ -58,5 +73,16 @@
     transition: all 1s;
     transform-origin: center;
     transform: scale(1);
+  }
+
+  & button {
+    cursor: pointer;
+    border-radius: rem(5);
+  }
+
+  & .isActiveIconClose {
+    transform: rotate(90deg);
+    transform-origin: center;
+    transition: transform 0.5s;
   }
 }
