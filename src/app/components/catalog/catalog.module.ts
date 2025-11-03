@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
-import { DialogComponent } from '../dialog/dialog';
 import { CardComponent } from '../shared/card/card';
+import { DialogComponent } from '../shared/dialog/dialog';
 import { CatalogComponent } from './catalog';
 import { CloseOnEscDirective } from './close-on-esc';
 

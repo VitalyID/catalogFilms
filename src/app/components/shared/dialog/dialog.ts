@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { BrowserModule } from '@angular/platform-browser';
-import { DialogService } from '../../services/dialog-service/dialog-service';
+import { DialogService } from '../../../services/dialog-service/dialog-service';
 
 @Component({
   selector: 'app-dialog',

@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { GetData } from './get-data';
+import { FilmsService } from './get-data';
 
-describe('GetData', () => {
-  let service: GetData;
+describe('FilmsService', () => {
+  let service: FilmsService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(GetData);
+    service = TestBed.inject(FilmsService);
   });
 
   it('should be created', () => {

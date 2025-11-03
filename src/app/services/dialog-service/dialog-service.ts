@@ -1,16 +1,16 @@
 import { computed, inject, Injectable, Signal, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Subject } from 'rxjs';
-import { DialogConf } from '../../../types/interfaces/dialogConf';
-import { Film, KinopoiskApiResponse } from '../../../types/interfaces/kinopoiskApi';
 import { CardDetailComponent } from '../../components/shared/card-detail/card-detail';
-import { GetData } from '../get-data/get-data';
+import { Film, KinopoiskApiResponse } from '../../interfaces/kinopoiskApi';
+import { DialogConf } from '../../interfaces/dialogConf';
+import { FilmsService } from '../get-data/get-data';
 
 @Injectable({
   providedIn: 'root',
 })
 export class DialogService {
-  readonly #dataService = inject(GetData);
+  readonly #dataService = inject(FilmsService);
 
   dialogState = new Subject<DialogConf | null>();
 

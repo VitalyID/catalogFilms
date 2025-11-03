@@ -1,12 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { KinopoiskApiResponse } from '../../../types/interfaces/kinopoiskApi';
+import { KinopoiskApiResponse } from '../../interfaces/kinopoiskApi';
 
 @Injectable({
   providedIn: 'root',
 })
-export class GetData {
+export class FilmsService {
   readonly #http = inject(HttpClient);
 
   urlKinopoisk =

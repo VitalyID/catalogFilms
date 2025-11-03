@@ -73,7 +73,10 @@
         "plugin:@angular-eslint/template/recommended",
         "plugin:@angular-eslint/template/accessibility"
       ],
-      "rules": {}
+      "plugins": ["@angular-eslint/template", "eslint-plugin-axe"],
+      "rules": {
+        "axe/list": "off" 
+      }
     }
   ]
 }

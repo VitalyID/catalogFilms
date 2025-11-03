@@ -2,28 +2,37 @@
   <app-dialog appCloseOnEsc></app-dialog>
 
   <div class="catalog__wrap">
-    <div class="catalog__title">
+    <header class="catalog__title">
       <h1>КАТАЛОГ ФИЛЬМОВ</h1>
 
       <div class="catalog__search">
-        <input type="text" name="#" id="search" (input)="userInput($event)" [value]="searchValue()" required/>
+        <input
+          type="text"
+          name="#"
+          id="search"
+          (input)="userInput($event)"
+          [value]="searchValue()"
+          required
+        />
         <label for="search">Название фильма</label>
       </div>
-    </div>
+    </header>
 
-    <div class="catalog__body">
-      @defer (on viewport) {
-        @for (film of listFilms(); track film.id) {
-          <app-card
-            [img]="film.poster?.previewUrl"
-            [title]="film.name || film.alternativeName || ''"
-            [release]="film.year"
-            [id]="film.id"
-            (click)="openDialog(film.id)"
-          ></app-card>
-        }
-      } @placeholder {
-        <div>Loading...</div>
+    <div role="list" class="catalog__body">
+      @for (film of listFilms(); track film.id) {
+        <li>
+          @defer (on viewport) {
+            <app-card
+              [img]="film.poster?.previewUrl"
+              [title]="film.name || film.alternativeName || ''"
+              [release]="film.year"
+              [id]="film.id"
+              (click)="openDialog(film.id)"
+            ></app-card>
+          } @placeholder {
+            <div>Loading...</div>
+          }
+        </li>
       }
     </div>
   </div>
