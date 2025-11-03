@@ -14,10 +14,8 @@ export class DialogComponent {
 
   dynamicComponent = toSignal(this.#dialog.dialogState);
   closeIcon: string = '/assets/image/plus-circle.svg';
-  closeActive: boolean = false;
-  timerId: number | null = null;
 
-  closeDialog() {
+  closeDialog(): void {
     this.#dialog.closeDialog();
   }
 }

@@ -1,9 +1,8 @@
-import { DatePipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-card-detail',
-  imports: [DatePipe],
+  imports: [],
   templateUrl: './card-detail.html',
   styleUrl: './card-detail.scss',
 })

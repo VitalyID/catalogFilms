@@ -22,7 +22,6 @@ export class CatalogComponent implements OnInit {
   listFilms = this.#dialog.filteredFilm;
 
   idFilm: string = '';
-  search: string = '/assets/image/search.svg';
   userSearch: string = '';
   searchValue = signal<string>('');
 
@@ -41,7 +40,7 @@ export class CatalogComponent implements OnInit {
     this.#dialog.openDialog(id);
   }
 
-  userInput(data: Event) {
+  userInput(data: Event): void {
     this.userSearch = (data.target as HTMLInputElement).value;
     this.#dialog.searchFilm(this.userSearch);
     this.searchValue.set(this.userSearch);

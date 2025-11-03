@@ -11,10 +11,11 @@ import { GetData } from '../get-data/get-data';
 })
 export class DialogService {
   readonly #dataService = inject(GetData);
+
   dialogState = new Subject<DialogConf | null>();
 
   listFilms = this.loadFilms();
-  detail = signal<DialogConf | null>(null);
+  configDialog = signal<DialogConf | null>(null);
   foundFilm = signal<Film[]>([]);
   rebootSearch = signal<boolean>(false);
 
@@ -26,18 +27,18 @@ export class DialogService {
     }
   });
 
-  openDialog(id: number) {
+  openDialog(id: number): void {
     const film: Film | undefined = this.findInfo(id);
     this.createDialogComponent(film);
   }
 
-  closeDialog() {
-    this.detail.update((oldValue) => {
+  closeDialog(): void {
+    this.configDialog.update((oldValue) => {
       if (oldValue === null) return null;
 
       return { ...oldValue, isOpen: false };
     });
-    this.dialogState.next(this.detail());
+    this.dialogState.next(this.configDialog());
 
     this.foundFilm.set([]);
     this.rebootSearch.set(false);
@@ -48,15 +49,16 @@ export class DialogService {
     return films.find((film) => film.id === id);
   }
 
-  createDialogComponent(film: Film | undefined) {
+  createDialogComponent(film: Film | undefined): void {
     if (!film) return;
 
-    this.detail.update((oldValue) => {
+    // NOTE: reset img to null in this method, because its create bug removing img when user will have close dialog
+    this.configDialog.update((oldValue) => {
       if (oldValue === null) return null;
       return { ...oldValue, props: { ...oldValue.props, poster: null } };
     });
 
-    this.detail.set({
+    this.configDialog.set({
       component: CardDetailComponent,
       props: {
         id: film.id,
@@ -74,18 +76,15 @@ export class DialogService {
       isOpen: true,
     });
 
-    this.dialogState.next(this.detail());
+    this.dialogState.next(this.configDialog());
     this.rebootSearch.set(true);
   }
 
-  searchFilm(title: string) {
-    console.log(title);
-
+  searchFilm(title: string): void {
     const allFilms = this.extractFilmsFromResponse(this.listFilms());
     this.foundFilm.set(
       allFilms?.filter((film) => film.name?.toLowerCase().includes(title?.toLowerCase())) ?? [],
     );
-    console.log(this.foundFilm());
   }
 
   loadFilms(): Signal<KinopoiskApiResponse | undefined> {
