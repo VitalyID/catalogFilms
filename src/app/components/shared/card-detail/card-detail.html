@@ -1,6 +1,8 @@
 <div class="cardDetail">
   <div class="cardDetail__body">
-    <img [src]="poster()?.['previewUrl']" alt="#" />
+    <div class="cardDetail__img">
+      <img [src]="poster()?.['previewUrl']" alt="#" />
+    </div>
     <div class="cardDetail__info">
       <h2>{{ name() }}</h2>
       <b>{{ year() }}</b>

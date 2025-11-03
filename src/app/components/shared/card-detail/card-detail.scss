@@ -6,20 +6,27 @@
   width: 100%;
   padding: $spacing-xl;
 
+  &__img {
+    width: 100%;
+    @include flex();
+  }
+
   &__body {
     @include flex($gap: rem(30), $align: start);
 
     & img {
-      width: 40%;
+      margin-bottom: $spacing-sm;
     }
 
     @media (max-width: 768px) {
       display: block;
 
       & img {
-        width: 100%;
+        max-height: 40vh;
+        aspect-ratio: 2/3;
       }
     }
+
   }
 
   &__info {
@@ -33,6 +40,7 @@
 
   &__genre {
     @include flex($gap: rem(20), $justify: start);
+    flex-wrap: wrap;
   }
 
   & span {
