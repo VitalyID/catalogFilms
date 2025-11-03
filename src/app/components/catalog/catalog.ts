@@ -20,6 +20,7 @@ export class CatalogComponent implements OnInit {
   readonly #injector = inject(Injector);
 
   listFilms = this.#dialog.filteredFilm;
+
   idFilm: string = '';
   search: string = '/assets/image/search.svg';
   userSearch: string = '';
@@ -36,7 +37,7 @@ export class CatalogComponent implements OnInit {
     });
   }
 
-  openDialog(id: string): void {
+  openDialog(id: number): void {
     this.#dialog.openDialog(id);
   }
 

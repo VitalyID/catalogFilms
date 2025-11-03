@@ -11,14 +11,18 @@
     </div>
 
     <div class="catalog__body">
-      @for (film of listFilms(); track film.id) {
-        <app-card
-          [img]="film.img"
-          [title]="film.title"
-          [release]="film.date"
-          [id]="film.id"
-          (click)="openDialog(film.id)"
-        ></app-card>
+      @defer (on viewport) {
+        @for (film of listFilms(); track film.id) {
+          <app-card
+            [img]="film.poster?.previewUrl"
+            [title]="film.name || film.alternativeName || ''"
+            [release]="film.year"
+            [id]="film.id"
+            (click)="openDialog(film.id)"
+          ></app-card>
+        }
+      } @placeholder {
+        <div>Loading...</div>
       }
     </div>
   </div>

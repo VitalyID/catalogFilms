@@ -8,11 +8,12 @@ import { Component, input } from '@angular/core';
   styleUrl: './card-detail.scss',
 })
 export class CardDetailComponent {
-  id = input.required<string>();
-  title = input.required<string>();
-  date = input.required<string>();
-  img = input.required<string>();
-  ratio = input.required<string>();
-  info = input.required<string>();
-  genre = input.required<string[]>();
+  id = input.required<number>();
+  name = input.required<string>();
+  alternativeName = input.required<string>();
+  year = input.required<string>();
+  poster = input.required<Record<string, string> | null>();
+  rating = input.required<Record<string, number>>();
+  description = input.required<string>();
+  genres = input.required<Array<{ name: string }>>();
 }

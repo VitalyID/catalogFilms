@@ -2,7 +2,7 @@ import { computed, inject, Injectable, Signal, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Subject } from 'rxjs';
 import { DialogConf } from '../../../types/interfaces/dialogConf';
-import { FilmConf } from '../../../types/interfaces/filmConf';
+import { Film, KinopoiskApiResponse } from '../../../types/interfaces/kinopoiskApi';
 import { CardDetailComponent } from '../../components/shared/card-detail/card-detail';
 import { GetData } from '../get-data/get-data';
 
@@ -15,27 +15,26 @@ export class DialogService {
 
   listFilms = this.loadFilms();
   detail = signal<DialogConf | null>(null);
-  foundFilm = signal<FilmConf[]>([]);
+  foundFilm = signal<Film[]>([]);
   rebootSearch = signal<boolean>(false);
 
   filteredFilm = computed(() => {
     if (this.foundFilm().length > 0) {
       return this.foundFilm();
     } else {
-      return this.listFilms();
+      return this.listFilms()?.docs;
     }
   });
 
-  openDialog(id: string) {
-    const film: FilmConf | undefined = this.findInfo(id);
+  openDialog(id: number) {
+    const film: Film | undefined = this.findInfo(id);
     this.createDialogComponent(film);
   }
 
   closeDialog() {
-    console.log('stop');
-
     this.detail.update((oldValue) => {
       if (oldValue === null) return null;
+
       return { ...oldValue, isOpen: false };
     });
     this.dialogState.next(this.detail());
@@ -44,23 +43,33 @@ export class DialogService {
     this.rebootSearch.set(false);
   }
 
-  findInfo(id: string): FilmConf | undefined {
-    return this.listFilms()?.find((film) => film.id === id);
+  findInfo(id: number): Film | undefined {
+    const films = this.extractFilmsFromResponse(this.listFilms());
+    return films.find((film) => film.id === id);
   }
 
-  createDialogComponent(film: FilmConf | undefined) {
+  createDialogComponent(film: Film | undefined) {
     if (!film) return;
+
+    this.detail.update((oldValue) => {
+      if (oldValue === null) return null;
+      return { ...oldValue, props: { ...oldValue.props, poster: null } };
+    });
 
     this.detail.set({
       component: CardDetailComponent,
       props: {
         id: film.id,
-        title: film.title,
-        date: film.date,
-        img: film.img || '',
-        ratio: film.ratio,
-        info: film.info,
-        genre: film.genre,
+        name: film.name,
+        alternativeName: film.alternativeName,
+        year: film.year,
+        poster: { url: film.poster?.url ?? '', previewUrl: film.poster?.previewUrl ?? '' },
+        rating: {
+          kp: film.rating.kp,
+          imdb: film.rating.imdb,
+        },
+        description: film.description,
+        genres: film.genres,
       },
       isOpen: true,
     });
@@ -70,12 +79,21 @@ export class DialogService {
   }
 
   searchFilm(title: string) {
+    console.log(title);
+
+    const allFilms = this.extractFilmsFromResponse(this.listFilms());
     this.foundFilm.set(
-      this.listFilms()?.filter((film) => film.title.toLowerCase() === title.toLowerCase()) ?? [],
+      allFilms?.filter((film) => film.name?.toLowerCase().includes(title?.toLowerCase())) ?? [],
     );
+    console.log(this.foundFilm());
   }
 
-  loadFilms(): Signal<FilmConf[] | undefined> {
-    return toSignal<FilmConf[]>(this.#dataService.getCatalog());
+  loadFilms(): Signal<KinopoiskApiResponse | undefined> {
+    return toSignal<KinopoiskApiResponse>(this.#dataService.getDataKinopoisk());
+  }
+
+  extractFilmsFromResponse(response: KinopoiskApiResponse | undefined): Film[] {
+    if (!response) return [];
+    return response.docs;
   }
 }

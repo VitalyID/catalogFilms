@@ -1,20 +1,20 @@
 <div class="cardDetail">
   <div class="cardDetail__body">
-    <img [src]="img()" alt="#" />
+    <img [src]="poster()?.['previewUrl']" alt="#" />
     <div class="cardDetail__info">
-      <h2>{{ title() }}</h2>
-      <b>{{ date() | date: 'yyyy' }}</b>
+      <h2>{{ name() }}</h2>
+      <b>{{ year() }}</b>
 
       <div class="cardDetail__genre">
-        @for (span of genre(); track $index) {
-          <span>{{ span }}</span>
+        @for (span of genres(); track $index) {
+          <span>{{ span.name }}</span>
         }
       </div>
 
-      <p>{{ info() }}</p>
+      <p>{{ description() }}</p>
     </div>
   </div>
   <div class="cardDetail__ratio">
-    <span>{{ ratio() }}</span>
+    <span>{{ rating()['kp'] }}</span>
   </div>
 </div>

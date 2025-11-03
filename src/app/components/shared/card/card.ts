@@ -10,6 +10,6 @@ import { Component, input } from '@angular/core';
 export class CardComponent {
   img = input<string>();
   title = input.required<string>();
-  release = input.required<string>();
-  id = input.required<string>();
+  release = input.required<number>();
+  id = input.required<number>();
 }
