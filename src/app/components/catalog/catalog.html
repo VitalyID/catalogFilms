@@ -6,7 +6,8 @@
       <h1>КАТАЛОГ ФИЛЬМОВ</h1>
 
       <div class="catalog__search">
-        <input type="text" name="#" id="#" (input)="userInput($event)" [value]="searchValue()" />
+        <input type="text" name="#" id="search" (input)="userInput($event)" [value]="searchValue()" required/>
+        <label for="search">Название фильма</label>
       </div>
     </div>
 

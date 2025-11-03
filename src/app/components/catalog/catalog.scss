@@ -14,6 +14,33 @@
     }
   }
 
+  &__search {
+    position: relative;
+
+    & input + label {
+      position: absolute;
+      top: $spacing-sm;
+      left: $spacing-sm;
+      transition: all 0.5s;
+    }
+
+    & input:focus + label {
+      position: absolute;
+      top: -$spacing-lg;
+      left: $spacing-sm;
+      font-size: small;
+      transition: all 0.5s;
+    }
+
+    & input:valid:not(:focus) + label {
+      position: absolute;
+      top: -$spacing-lg;
+      left: $spacing-sm;
+      font-size: small;
+      transition: all 0.5s;
+    }
+  }
+
   &__body {
     width: 100%;
     display: grid;
